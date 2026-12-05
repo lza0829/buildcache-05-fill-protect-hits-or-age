@@ -184,6 +184,91 @@ th { color: var(--muted); font-weight: 600; }
   font-size: 14px;
   white-space: pre-wrap;
 }
+.msg-err {
+  background: rgba(155, 44, 44, 0.1);
+  color: #8c2b2b;
+  border: 1px solid rgba(155, 44, 44, 0.25);
+}
+code {
+  background: rgba(20, 53, 42, 0.08);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.92em;
+}
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+.time { color: var(--muted); white-space: nowrap; }
+.hits-high { color: var(--warm); font-size: 16px; }
+.table-scroll { overflow-x: auto; }
+.cache-table { min-width: 980px; }
+.ledger-detail { font-size: 13px; line-height: 1.5; min-width: 320px; color: #234033; }
+
+/* 腾位尺子横幅：缓存格名单旁 / 策钉页共用 */
+.rule-banner {
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  border: 1px solid;
+  background: #fff;
+}
+.rule-banner.compact { padding: 10px 16px; margin-bottom: 12px; }
+.rule-banner.rule-hit { border-color: rgba(188, 108, 37, 0.45); background: linear-gradient(120deg, rgba(188,108,37,0.10), rgba(188,108,37,0.03)); }
+.rule-banner.rule-order { border-color: rgba(45, 106, 79, 0.4); background: linear-gradient(120deg, rgba(45,106,79,0.10), rgba(45,106,79,0.03)); }
+.rule-banner-title { font-size: 16px; color: var(--ink); }
+.rule-banner-title b { font-family: var(--font-display); font-size: 19px; color: var(--accent); }
+.rule-hit .rule-banner-title b { color: var(--warm); }
+.rule-code {
+  margin-left: 8px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(20, 53, 42, 0.1);
+  color: var(--muted);
+}
+.rule-banner-hint { margin-top: 5px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.rule-banner-sub { margin-top: 4px; font-size: 12.5px; color: #7a9388; }
+.rule-select-label { min-width: 320px; }
+.rule-option-hint { font-size: 13px; color: var(--muted); background: rgba(20,53,42,0.05); border-radius: 8px; padding: 8px 12px; margin-bottom: 4px; }
+.dirty-tag { color: #9c4a12; font-size: 13px; font-weight: 600; max-width: 560px; line-height: 1.45; }
+.saved-tag { color: var(--accent); font-size: 13px; font-weight: 600; }
+
+/* 计数 chip 与状态徽标 */
+.count-chip {
+  font-size: 13px; font-weight: 700; color: var(--accent);
+  background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+}
+.count-evict { color: var(--warm); border-color: rgba(188,108,37,0.4); }
+.count-dead { color: #6b7c74; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.badge-ok { background: rgba(42, 157, 143, 0.14); color: #1f7a70; }
+.badge-evict { background: rgba(188, 108, 37, 0.16); color: #9c4a12; cursor: help; }
+.badge-dead { background: rgba(90, 105, 98, 0.16); color: #5a6962; }
+.kind-tag { display: inline-block; padding: 2px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 700; background: rgba(20,53,42,0.08); color: var(--muted); white-space: nowrap; }
+.kind-evict { background: rgba(188,108,37,0.16); color: #9c4a12; }
+.kind-fill { background: rgba(45,106,79,0.16); color: var(--accent); }
+.row-evicted { background: rgba(188, 108, 37, 0.06); }
+.row-evicted td { color: #6d4a2b; }
+.row-dead { opacity: 0.62; }
+.row-evict-ledger { background: rgba(188, 108, 37, 0.07); }
+.row-fill-job { background: rgba(45, 106, 79, 0.06); }
+.trace-cell { font-size: 12.5px; color: #7a5a38; max-width: 420px; line-height: 1.45; }
+
+/* fill-new-slot 落格面板与腾位账卡片 */
+.panel-title { font-family: var(--font-display); font-size: 18px; margin: 0 0 10px; color: var(--ink); }
+.fill-panel { border-left: 4px solid var(--accent2); }
+.fill-result { margin-top: 12px; }
+.fill-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.sum-cell { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.sum-cell .n { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--accent); word-break: break-all; }
+.sum-cell .l { color: var(--muted); font-size: 12.5px; margin-top: 3px; line-height: 1.4; }
+.sum-evict { border-color: rgba(188,108,37,0.45); background: linear-gradient(120deg, rgba(188,108,37,0.08), #fff); }
+.sum-evict .n { color: var(--warm); }
+.sum-ok { border-color: rgba(42,157,143,0.4); }
+.sum-ok .n { color: #1f7a70; }
+.explain-panel { border-left: 4px solid var(--accent); }
+.explain-text { font-size: 14.5px; line-height: 1.7; color: #234033; }
+
 @media (max-width: 900px) {
   .shell { grid-template-columns: 1fr; }
   .rail { height: auto; position: relative; }

@@ -4,6 +4,7 @@ import Projects from "./pages/Projects";
 import Changes from "./pages/Changes";
 import Jobs from "./pages/Jobs";
 import Cache from "./pages/Cache";
+import FillSlot from "./pages/FillSlot";
 import Hit from "./pages/Hit";
 import Invalidate from "./pages/Invalidate";
 import Arts from "./pages/Arts";
@@ -18,6 +19,7 @@ const links = [
   ["/changes", "变更加"],
   ["/jobs", "编译队"],
   ["/cache", "缓存格"],
+  ["/fill", "填新格"],
   ["/hit", "命中判"],
   ["/invalidate", "作废手"],
   ["/arts", "产物纹"],
@@ -47,6 +49,7 @@ export default function App() {
           <Route path="/changes" element={<Changes />} />
           <Route path="/jobs" element={<Jobs />} />
           <Route path="/cache" element={<Cache />} />
+          <Route path="/fill" element={<FillSlot />} />
           <Route path="/hit" element={<Hit />} />
           <Route path="/invalidate" element={<Invalidate />} />
           <Route path="/arts" element={<Arts />} />

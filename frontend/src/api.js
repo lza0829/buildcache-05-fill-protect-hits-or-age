@@ -21,6 +21,7 @@ export const api = {
   arts: (id = 1) => req("/产物纹?工程ID=" + id),
   policy: () => req("/策钉页"),
   setPolicy: (body) => req("/策钉页", { method: "POST", body: JSON.stringify(body) }),
+  fillNewSlot: (body) => req("/fill-new-slot", { method: "POST", body: JSON.stringify(body) }),
   hit: (body) => req("/命中判", { method: "POST", body: JSON.stringify(body) }),
   invalidate: (body) => req("/作废手", { method: "POST", body: JSON.stringify(body) }),
   half: (id = 1) => req("/半编途?工程ID=" + id),

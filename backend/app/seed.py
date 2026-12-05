@@ -25,14 +25,14 @@ def seed_if_empty() -> None:
             ],
         )
         conn.execute(
-            "INSERT INTO policy(id, max_entries, ttl_min, auto_invalidate, freeze) VALUES (1, 8, 60, '是', '否')"
+            "INSERT INTO policy(id, max_entries, ttl_min, auto_invalidate, freeze, evict_rule) VALUES (1, 8, 60, '是', '否', 'write_order')"
         )
         conn.executemany(
-            "INSERT INTO cache_entries(id, project_id, key_digest, artifact_fp, size_kb, hits, state, at) VALUES (?,?,?,?,?,?,?,?)",
+            "INSERT INTO cache_entries(id, project_id, key_digest, artifact_fp, size_kb, hits, state, at, write_seq) VALUES (?,?,?,?,?,?,?,?,?)",
             [
-                (1, 1, "dig-core-01", "fp-a11", 420, 3, "有效", t),
-                (2, 1, "dig-util-02", "fp-b22", 180, 1, "有效", t),
-                (3, 2, "dig-edge-01", "fp-c33", 260, 0, "有效", t),
+                (1, 1, "dig-core-01", "fp-a11", 420, 3, "有效", t, 1),
+                (2, 1, "dig-util-02", "fp-b22", 180, 1, "有效", t, 2),
+                (3, 2, "dig-edge-01", "fp-c33", 260, 0, "有效", t, 3),
             ],
         )
         conn.executemany(

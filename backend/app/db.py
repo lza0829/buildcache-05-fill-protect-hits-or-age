@@ -55,7 +55,8 @@ def init_schema(conn: sqlite3.Connection) -> None:
           kind TEXT NOT NULL,
           state TEXT NOT NULL,
           cache_hit TEXT NOT NULL DEFAULT '否',
-          at TEXT NOT NULL
+          at TEXT NOT NULL,
+          detail TEXT NOT NULL DEFAULT ''
         );
         CREATE TABLE IF NOT EXISTS cache_entries (
           id INTEGER PRIMARY KEY,
@@ -65,7 +66,10 @@ def init_schema(conn: sqlite3.Connection) -> None:
           size_kb INTEGER NOT NULL,
           hits INTEGER NOT NULL DEFAULT 0,
           state TEXT NOT NULL DEFAULT '有效',
-          at TEXT NOT NULL
+          at TEXT NOT NULL,
+          write_seq INTEGER,
+          evicted_at TEXT,
+          evict_reason TEXT NOT NULL DEFAULT ''
         );
         CREATE TABLE IF NOT EXISTS artifacts (
           id INTEGER PRIMARY KEY,
@@ -81,7 +85,8 @@ def init_schema(conn: sqlite3.Connection) -> None:
           max_entries INTEGER NOT NULL,
           ttl_min INTEGER NOT NULL,
           auto_invalidate TEXT NOT NULL DEFAULT '是',
-          freeze TEXT NOT NULL DEFAULT '否'
+          freeze TEXT NOT NULL DEFAULT '否',
+          evict_rule TEXT NOT NULL DEFAULT 'write_order'
         );
         CREATE TABLE IF NOT EXISTS inflight (
           id INTEGER PRIMARY KEY,
@@ -108,3 +113,32 @@ def init_schema(conn: sqlite3.Connection) -> None:
         );
         """
     )
+    _migrate(conn)
+
+
+def _columns(conn: sqlite3.Connection, table: str) -> set[str]:
+    return {r["name"] for r in conn.execute(f"PRAGMA table_info({table})").fetchall()}
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    """旧库补列：腾位尺子、写入序、驱逐痕迹、编译队任务迹。"""
+    policy_cols = _columns(conn, "policy")
+    if policy_cols and "evict_rule" not in policy_cols:
+        conn.execute(
+            "ALTER TABLE policy ADD COLUMN evict_rule TEXT NOT NULL DEFAULT 'write_order'"
+        )
+    cache_cols = _columns(conn, "cache_entries")
+    if cache_cols:
+        if "write_seq" not in cache_cols:
+            conn.execute("ALTER TABLE cache_entries ADD COLUMN write_seq INTEGER")
+        if "evicted_at" not in cache_cols:
+            conn.execute("ALTER TABLE cache_entries ADD COLUMN evicted_at TEXT")
+        if "evict_reason" not in cache_cols:
+            conn.execute("ALTER TABLE cache_entries ADD COLUMN evict_reason TEXT NOT NULL DEFAULT ''")
+        # 历史格以 id 作为可核写入序的回退序列，保证旧夹具也能按先后裁决
+        conn.execute(
+            "UPDATE cache_entries SET write_seq=id WHERE write_seq IS NULL"
+        )
+    job_cols = _columns(conn, "jobs")
+    if job_cols and "detail" not in job_cols:
+        conn.execute("ALTER TABLE jobs ADD COLUMN detail TEXT NOT NULL DEFAULT ''")
